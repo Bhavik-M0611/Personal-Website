@@ -1,0 +1,315 @@
+/* Makes anchor links like #projects scroll smoothly instead of jumping */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Make padding and borders stay inside every box's width */
+* {
+    box-sizing: border-box;
+}
+
+/* Page Background and Default Font */
+body {
+    background-color: #1e1e2e;
+    color: #cdd6f4;
+    font-family: "Geist", Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0px;
+}
+
+/* Keeps main page content centered and stops it from stretching too wide */
+.container {
+    width: 92%;
+    max-width: 960px;
+    margin: 0px auto;
+}
+
+/* Floating Glass Navbar */
+.navbar {
+    position: sticky;
+    top: 16px;
+    z-index: 100;
+
+    width: 92%;
+    max-width: 960px;
+    margin: 16px auto 0px;
+    padding: 10px 18px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: rgba(49, 50, 68, 0.25);
+    border: 1px solid rgba(203, 166, 247, 0.14);
+    border-radius: 999px;
+    backdrop-filter: blur(10px);
+}
+
+/* Hero Section */
+.hero {
+    padding: 90px 0px 70px 0px;
+}
+
+.hero-tag {
+    font-family: "Geist Mono", monospace;
+    font-size: 14px;
+    color: #cba6f7;
+    margin: 0px 0px 14px 0px;
+}
+
+.hero-title {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0px 0px 20px 0px;
+
+    /* Metallic white-to-mauve gradient clipped strictly to the text shape */
+    background: linear-gradient(120deg, #cdd6f4 20%, #ffffff 45%, #cba6f7 65%, #cdd6f4 90%);
+    background-size: 200% auto;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    /* Slow, subtle light shimmer */
+    animation: metallic-sheen 1s linear infinite;
+}
+
+@keyframes metallic-sheen {
+    0% {
+        background-position: 200% center;
+    }
+    100% {
+        background-position: 0% center;
+    }
+}
+
+.hero-bio {
+    font-size: 18px;
+    color: #a5adce;
+    max-width: 600px;
+    margin: 0px 0px 32px 0px;
+}
+
+/* Button Row */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Shared Base Button Styles */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, scale 0.2s ease;
+}
+
+.btn:hover {
+    scale: 1.125;
+}
+
+/* Solid Primary Button */
+.btn-primary {
+    background-color: #cba6f7;
+    color: #232634;
+}
+
+.btn-primary:hover {
+    background-color: #dbc1fa;
+}
+
+/* Subtle Outlined Secondary Button */
+.btn-secondary {
+    background-color: rgba(49, 50, 68, 0.5);
+    color: #cba6f7;
+    border: 1px solid rgba(203, 166, 247, 0.14);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(49, 50, 68, 0.9);
+    border-color: rgba(203, 166, 247, 0.45);
+}
+
+/* Left Side: Name / Brand */
+.nav-brand {
+    font-family: "Geist Mono", monospace;
+    font-size: 16px;
+    font-weight: 500;
+    color: #c6d0f5;
+    text-decoration: none;
+    padding-left: 6px;
+    white-space: nowrap;
+    transition: opacity 0.2s ease, scale 0.2s ease;
+}
+
+.nav-brand:hover {
+    opacity: 0.8;
+    scale: 1.125;
+}
+
+.accent-dot {
+    color: #dbc1fa;
+}
+
+/* Right Side: Navigation Links */
+.nav-links {
+    list-style: none;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-links a {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #a5adce;
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease, scale 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: #dbc1fa;
+    background-color: rgba(203, 166, 247, 0.14);
+    scale: 1.125;
+}
+
+/* Highlights whichever page you are currently on */
+.nav-links a.active {
+    color: #cba6f7;
+    background-color: rgba(203, 166, 247, 0.14);
+}
+
+/* Make Projects a part on the homepage as a sneak peak */
+.projects {
+    padding: 60px 0px;
+    scroll-margin-top: 90px;
+}
+
+/* Has the grid side by side */
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Make the styling for the projects card pop */
+.project-card {
+    background-color: #313244;
+    border: 1px solid rgba(203, 166, 247, 0.14);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.project-card:hover {
+    transform: translate(0px, -4px);
+    border-color: #dbc1fa;
+}
+
+.project-card h3 {
+    color: #cdd6f4;
+    margin: 0px 0px 10px 0px;
+}
+
+.project-card p {
+    color: #a6adc8;
+    margin: 0px 0px 18px 0px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.project-tags span {
+    font-family: "Geist Mono", monospace;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: #cba6f7;
+    background-color: rgba(203, 166, 247, 0.14);
+}
+
+.project-links {
+    display: flex;
+    gap: 16px;
+    margin-top: auto;
+}
+
+.project-links a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: #cba6f7;
+    transition: color 0.2s ease, scale 0.2s ease;
+}
+
+.project-links a:hover {
+    text-decoration: underline;
+    color: #dbc1fa;
+    scale: 1.125;
+}
+
+.section-title {
+    font-size: 28px;
+    color: #cdd6f4;
+    margin: 0px 0px 24px 0px;
+}
+
+/* Responsive Mobile View */
+@media screen and (max-width: 600px) {
+    .navbar {
+        top: 10px;
+        width: 95%;
+        margin-top: 10px;
+        padding: 8px 12px;
+    }
+
+    .nav-brand {
+        font-size: 15px;
+        padding-left: 4px;
+    }
+
+    .brand-last {
+        display: none;
+    }
+
+    .nav-links {
+        gap: 2px;
+    }
+
+    .nav-links a {
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 50px 0px 40px 0px;
+    }
+
+    .hero-title {
+        font-size: 36px;
+    }
+
+    .hero-bio {
+        font-size: 16px;
+    }
+
+    /* Makes the grid scroll one by one in order to prevent spacing on a phone screen */
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
