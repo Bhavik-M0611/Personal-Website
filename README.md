@@ -1,6 +1,6 @@
 # Personal Website
 
-Live site: [https://bhavik-m0611.github.io](https://bhavik-m0611.github.io)
+Live site: [https://bhavik-mah.github.io](https://bhavik-mah.github.io)
 
 My personal portfolio, home lab documentation, Windows on ARM benchmarks, and photography gallery, built from scratch in vanilla HTML, CSS, and JavaScript.
 
