@@ -19,5 +19,5 @@ My personal portfolio, home lab documentation, Windows on ARM benchmarks, and ph
 
 ## Roadmap
 - [x] Homepage (`index.html` and core `style.css`)
-- [ ] Home Lab & Windows on ARM Benchmarks page
+- [x] Home Lab & Windows on ARM Benchmarks page
 - [ ] Photography Gallery page
