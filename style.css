@@ -39,7 +39,7 @@ body {
     justify-content: space-between;
     align-items: center;
 
-    background-color: rgba(49, 50, 68, 0.25);
+    background-color: rgba(49, 50, 68, 0.40);
     border: 1px solid rgba(203, 166, 247, 0.14);
     border-radius: 999px;
     backdrop-filter: blur(10px);
@@ -355,6 +355,138 @@ body {
     gap: 12px;
 }
 
+/* Sub-page Header (tighter than the homepage hero) */
+.page-header {
+    padding: 70px 0px 30px 0px;
+}
+
+.lab-section {
+    padding: 30px 0px 50px 0px;
+}
+
+.lab-intro {
+    color: #a6adc8;
+    max-width: 620px;
+    margin: 0px 0px 28px 0px;
+}
+
+/* 3-Box Homelab Diagram */
+.lab-diagram {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+}
+
+.lab-node {
+    flex: 1;
+    background-color: #313244;
+    border: 1px solid rgba(203, 166, 247, 0.14);
+    border-radius: 16px;
+    padding: 22px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.lab-node:hover {
+    border-color: #dbc1fa;
+    transform: translate(0px, -4px);
+}
+
+.node-label {
+    display: block;
+    font-family: "Geist Mono", monospace;
+    font-size: 12px;
+    color: #cba6f7;
+    margin-bottom: 8px;
+}
+
+.lab-node h3 {
+    color: #cdd6f4;
+    font-size: 18px;
+    margin: 0px 0px 8px 0px;
+}
+
+.lab-node p {
+    color: #a6adc8;
+    font-size: 14px;
+    margin: 0px;
+}
+
+.lab-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Geist Mono", monospace;
+    font-size: 20px;
+    color: #cba6f7;
+}
+
+.lab-subheading {
+    font-size: 18px;
+    color: #cdd6f4;
+    margin: 28px 0px 14px 0px;
+}
+
+/* Lets wide tables scroll horizontally on phones without breaking page width */
+.table-wrapper {
+    overflow-x: auto;
+    background-color: #313244;
+    border: 1px solid rgba(203, 166, 247, 0.14);
+    border-radius: 16px;
+    margin-bottom: 18px;
+}
+
+.lab-table {
+    width: 100%;
+    min-width: 540px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.lab-table th {
+    font-family: "Geist Mono", monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: #cba6f7;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(203, 166, 247, 0.20);
+}
+
+.lab-table td {
+    font-size: 14px;
+    color: #cdd6f4;
+    padding: 12px 18px;
+    border-bottom: 1px solid rgba(203, 166, 247, 0.08);
+}
+
+/* Keeps the bottom row clean without a double border */
+.lab-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.lab-table tbody tr:hover {
+    background-color: rgba(203, 166, 247, 0.06);
+}
+
+.mono-cell {
+    font-family: "Geist Mono", monospace;
+    color: #a6adc8;
+}
+
+/* Highlight / Methodology Note Box */
+.lab-callout {
+    background-color: rgba(49, 50, 68, 0.55);
+    border-left: 3px solid #cba6f7;
+    border-radius: 0px 12px 12px 0px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: #a6adc8;
+    margin-bottom: 28px;
+}
+
+.lab-callout strong {
+    color: #cdd6f4;
+}
+
 /* Responsive Mobile View */
 @media screen and (max-width: 600px) {
     .navbar {
@@ -402,5 +534,17 @@ body {
     .timeline-item {
         grid-template-columns: 1fr;
         gap: 6px;
+    }
+
+    .page-header {
+        padding: 45px 0px 20px 0px;
+    }
+
+    .lab-diagram {
+        flex-direction: column;
+    }
+
+    .lab-arrow {
+        transform: rotate(90deg);
     }
 }

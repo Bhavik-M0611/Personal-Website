@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Bhavik Maheshwari</title>
+
+        <!-- Google Fonts: Geist and Geist Mono -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+        <!-- External CSS Stylesheet -->
+        <link rel="stylesheet" type="text/css" href="style.css">
+    </head>
+    <body>
+
+        <!-- Floating Glass Top Navigation Bar -->
+        <header class="navbar">
+            <a href="index.html" class="nav-brand">Bhavik<span class="brand-last"> Maheshwari</span><span class="accent-dot">.</span></a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="lab.html" class="active">Lab</a></li>
+                    <li><a href="photography.html">Photography</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Containeir for Information -->
+        <main class="container">
+
+            <!-- Page Header -->
+            <section class="page-header">
+                <p class="hero-tag">Homelab &amp; Hardware</p>
+                <h1 class="hero-title">The Lab</h1>
+                <p class="hero-bio">
+                    My self-hosted Linux servers are built on repurposed machines that aged out of daily-driver duty and now work great as servers. This page also includes real-world performance/watt and local AI benchmarks from my Windows on ARM laptop.
+                </p>
+            </section>
+
+            <!-- Homelab Section -->
+            <section class="lab-section">
+                <h2 class="section-title">Homelab Setup</h2>
+                <p class="lab-intro">
+                    Instead of buying expensive, dedicated server hardware, I run a multi-node Linux setup on used and repurposed machines for private remote access, ad blocking, and local storage.
+                </p>
+
+                <!-- 3-Box Flow Diagram -->
+                <div class="lab-diagram">
+                    <div class="lab-node">
+                        <span class="node-label">01 / Network</span>
+                        <h3>LAN &amp; Tailscale</h3>
+                        <p>Tailscale is the Mesh VPN that I use to link my devices remotely without exposing open ports on the home router, which can lead to unwanted individuals.</p>
+                    </div>
+
+                    <div class="lab-arrow">&rarr;</div>
+
+                    <div class="lab-node">
+                        <span class="node-label">02 / Hardware</span>
+                        <h3>Multi-Node Linux Boxes</h3>
+                        <p>I use an old Devil's Canyon desktop from my uncle running Debian alongside a repurposed low-power Chromebook running EndeavourOS.</p>
+                    </div>
+
+                    <div class="lab-arrow">&rarr;</div>
+
+                    <div class="lab-node">
+                        <span class="node-label">03 / Services</span>
+                        <h3>Self-Hosted Stack</h3>
+                        <p>AdGuard Home for network-wide DNS blocking, Samba file shares, Hermes Agent, and llama.cpp for overnight jobs.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Benchmarks Section -->
+            <section class="lab-section">
+                <h2 class="section-title">Windows on ARM Benchmarks</h2>
+                <p class="lab-intro">
+                    Real-world power efficiency, thermal behavior, and local AI throughput tested on my Lenovo IdeaPad Slim 3x (Snapdragon X1-26-100, 16 GB LPDDR5X (8448 MT/S, 135.2 GB/s bandwidth), 512 GB PCIe Gen 4 NVMe SSD).
+                </p>
+
+                <!-- Table 1: Geekbench 7 -->
+                <h3 class="lab-subheading">Geekbench 7 Power &amp; Efficiency Scaling</h3>
+                <div class="table-wrapper">
+                    <table class="lab-table">
+                        <thead>
+                            <tr>
+                                <th>Profile</th>
+                                <th>Geekbench 7 (SC / MC)</th>
+                                <th>Peak SoC Wattage</th>
+                                <th>Peak Temp</th>
+                                <th>Perf / Watt</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Quiet</td>
+                                <td class="mono-cell">1099 / 4380</td>
+                                <td class="mono-cell">6W</td>
+                                <td class="mono-cell">47&deg;C</td>
+                                <td class="mono-cell">730</td>
+                            </tr>
+                            <tr>
+                                <td>Daily Driver</td>
+                                <td class="mono-cell">1341 / 8188</td>
+                                <td class="mono-cell">12W</td>
+                                <td class="mono-cell">53&deg;C</td>
+                                <td class="mono-cell">682</td>
+                            </tr>
+                            <tr>
+                                <td>Balanced Performance</td>
+                                <td class="mono-cell">1800 / 10223</td>
+                                <td class="mono-cell">22W</td>
+                                <td class="mono-cell">65&deg;C</td>
+                                <td class="mono-cell">465</td>
+                            </tr>
+                            <tr>
+                                <td>Max Performance</td>
+                                <td class="mono-cell">1847 / 10154</td>
+                                <td class="mono-cell">22W</td>
+                                <td class="mono-cell">65&deg;C</td>
+                                <td class="mono-cell">462</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="lab-callout">
+                    <strong>Key finding:</strong> Doubling power from 6W to 12W nearly doubles multi-core performance while keeping efficiency high (682 PPW at 53&deg;C). Pushing past Balanced Performance hits a 22W ceiling with zero multi-core gain. Max Performance only does one thing to upgrade smoothness over Balanced, which is locking cores to their highest frequency.
+                </div>
+
+                <!-- Table 2: Cinebench 2026 -->
+                <h3 class="lab-subheading">Cinebench 2026 Sustained Power &amp; Thermal Scaling (AC vs. Battery)</h3>
+                <div class="table-wrapper">
+                    <table class="lab-table">
+                        <thead>
+                            <tr>
+                                <th>Configuration (Max Perf)</th>
+                                <th>Score (ST / MT)</th>
+                                <th>SoC Power</th>
+                                <th>Peak / Avg Temp</th>
+                                <th>Perf / Watt</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>AC Power (Plugged In)</td>
+                                <td class="mono-cell">378 / 2698</td>
+                                <td class="mono-cell">20-22W</td>
+                                <td class="mono-cell">67&deg;C / 65&deg;C</td>
+                                <td class="mono-cell">134.9</td>
+                            </tr>
+                            <tr>
+                                <td>Battery Power</td>
+                                <td class="mono-cell">392 / 2796</td>
+                                <td class="mono-cell">20-22W</td>
+                                <td class="mono-cell">61&deg;C / 59&deg;C</td>
+                                <td class="mono-cell">139.8</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="lab-callout">
+                    <strong>Key finding:</strong> Tested in the same cool environment, running on battery stays 6&deg;C cooler and scores about 3.6% higher in multi-core at identical 20-22W SoC draw, showing zero DC throttling and less internal heat without the charging circuit active.
+                </div>
+
+                <!-- Table 3: Local LLM Inference -->
+                <h3 class="lab-subheading">Local LLM Throughput (CPU vs. GPU vs. NPU)</h3>
+                <div class="table-wrapper">
+                    <table class="lab-table">
+                        <thead>
+                            <tr>
+                                <th>Backend</th>
+                                <th>Model</th>
+                                <th>Throughput</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>llama.cpp (CPU, 4 threads)</td>
+                                <td>Gemma 3-1B</td>
+                                <td class="mono-cell">92 tokens/sec</td>
+                            </tr>
+                            <tr>
+                                <td>llama.cpp (CPU, 4 threads)</td>
+                                <td>Llama 3.2-1B</td>
+                                <td class="mono-cell">61 tokens/sec</td>
+                            </tr>
+                            <tr>
+                                <td>llama.cpp (CPU, 4 threads)</td>
+                                <td>Gemma 4-E2B</td>
+                                <td class="mono-cell">42 tokens/sec</td>
+                            </tr>
+                            <tr>
+                                <td>llama.cpp (CPU, 4 threads)</td>
+                                <td>Gemma 4-E4B</td>
+                                <td class="mono-cell">22 tokens/sec</td>
+                            </tr>
+                            <tr>
+                                <td>llama.cpp (CPU, 4 threads)</td>
+                                <td>Gemma 4-12B</td>
+                                <td class="mono-cell">10 tokens/sec</td>
+                            </tr>
+                            <tr>
+                                <td>llama.cpp (CPU, 4 threads)</td>
+                                <td>Qwen 4 35B-A3B (UD-IQ1_M)</td>
+                                <td class="mono-cell">13.5 tokens/sec</td>
+                            </tr>
+                            <tr>
+                                <td>llama.cpp (CPU, 4 threads)</td>
+                                <td>Qwen 4 35B-A3B (UD-IQ2_XS, 16K ctx)</td>
+                                <td class="mono-cell">12.9 tokens/sec</td>
+                            </tr>
+                            <tr>
+                                <td>ToRc Engine (CPU, 8 threads)</td>
+                                <td>Qwen 4 35B-A3B (UD-IQ2_XS, 16K ctx)</td>
+                                <td class="mono-cell">16 tokens/sec</td>
+                            </tr>
+                            <tr>
+                                <td>llama.cpp (GPU)</td>
+                                <td>Gemma 4-E2B</td>
+                                <td class="mono-cell">19 tokens/sec</td>
+                            </tr>
+                            <tr>
+                                <td>llama.cpp (GPU)</td>
+                                <td>Gemma 4-E4B</td>
+                                <td class="mono-cell">9 tokens/sec</td>
+                            </tr>
+                            <tr>
+                                <td>GenieX (NPU)</td>
+                                <td>Llama 3.2-1B (4K ctx)</td>
+                                <td class="mono-cell">47 tokens/sec</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="lab-callout">
+                    <strong>Key finding:</strong> 4-thread CPU inference beats GPU acceleration by more than 2x on Gemma 4-E2B (42 vs. 19 t/s) and E4B (22 vs. 9 t/s), and also outpaces the NPU on Llama 3.2-1B (61 vs. 47 t/s). Additionally, the ToRc engine speeds up prompt processing by about 10x despite the model not being fully loaded in memory on non-linear (Q4_0, Q8_0, etc.) quantized models.
+                </div>
+
+                <!-- Methodology Note -->
+                <div class="lab-callout">
+                    <strong>Testing baseline:</strong> All benchmarks ran under daily-driver load with 15 to 20 background apps active. Cinebench AC and battery runs were tested in the same cool ambient environment on a metal heatsink for a controlled comparison. Local LLMs used Q4_0 quantization and an 8192-token FP16 context unless noted otherwise.
+                </div>
+            </section>
+        </main>
+
+            <!-- Footer Section, outside of Main Code -->
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <p>&copy; 2027 Bhavik Maheshwari</p>
+                <p>Built from scratch with vanilla HTML, CSS, and JS.</p>
+            </div>
+        </footer>
+    </body>
